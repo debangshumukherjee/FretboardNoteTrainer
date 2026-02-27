@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fretboard Note Trainer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div id="setup-screen" class="screen active">
+        <h1>🎸 Fretboard Note Trainer</h1>
+        
+        <div class="config-group">
+            <h3>1. Select Active Strings</h3>
+            <div class="checkbox-group">
+                <label><input type="checkbox" class="string-cb" value="1" checked> 1st (e)</label>
+                <label><input type="checkbox" class="string-cb" value="2" checked> 2nd (B)</label>
+                <label><input type="checkbox" class="string-cb" value="3" checked> 3rd (G)</label>
+                <label><input type="checkbox" class="string-cb" value="4" checked> 4th (D)</label>
+                <label><input type="checkbox" class="string-cb" value="5" checked> 5th (A)</label>
+                <label><input type="checkbox" class="string-cb" value="6" checked> 6th (E)</label>
+            </div>
+            <small style="color:var(--error); display:none;" id="string-error">Select at least one string!</small>
+        </div>
+
+        <div class="config-group">
+            <h3>2. Game Mode</h3>
+            <label><input type="radio" name="game-mode" value="visual" checked> Visual Mode (Click Fretboard / Multiple Choice)</label><br>
+            <label><input type="radio" name="game-mode" value="typing"> Typing Mode (Type the Note)</label><br>
+            <label><input type="radio" name="game-mode" value="practice"> <b>Practice Mode</b> (Free Play & Sound)</label>
+        </div>
+
+        <div class="config-group" id="question-count-group">
+            <h3>3. Number of Questions</h3>
+            <input type="number" id="question-count-input" value="10" min="1" max="100"> questions
+            <p><small style="color: var(--secondary);">Note: You will have a maximum of 10 seconds to answer each question.</small></p>
+        </div>
+
+        <button onclick="startGame()">Start Training</button>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div id="game-header">
+            <div>Q: <span id="q-current">1</span>/<span id="q-total">10</span></div>
+            <div id="timer-display">⏱ <span id="time-left">10</span>s</div>
+            <div>Score: <span id="score-display">0</span></div>
+        </div>
+        
+        <div id="question-display">Question loads here...</div>
+
+        <div id="fretboard-container" class="hidden">
+            <div class="fretboard" id="fretboard"></div>
+        </div>
+
+        <div id="mc-options" class="hidden"></div>
+
+        <div id="typing-container" class="hidden">
+            <input type="text" id="typing-input" placeholder="e.g. A#" autocomplete="off" onkeypress="handleTyping(event)">
+            <br><br>
+            <button onclick="submitTyping()">Submit</button>
+        </div>
+
+        <button id="back-btn" class="hidden" onclick="showSetup()" style="margin-top: 20px; background-color: var(--primary);">Back to Menu</button>
+    </div>
+
+    <div id="scoreboard-screen" class="screen">
+        <h1>🏁 Training Complete!</h1>
+        <h2 id="final-score">Score: 0/10</h2>
+        
+        <h3>Detailed Breakdown:</h3>
+        <div id="results-list"></div>
+        
+        <button onclick="showSetup()">Play Again</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
