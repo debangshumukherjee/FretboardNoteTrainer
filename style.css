@@ -57,7 +57,7 @@ button:hover { background-color: #2980b9; }
 #question-display { font-size: 28px; margin: 20px 0; color: var(--primary); font-weight: bold; }
 #timer-display { color: var(--error); }
 
-/* Fretboard Redesign */
+/* Fretboard design */
 #fretboard-container { margin: 20px 0; overflow-x: auto; padding-bottom: 10px;}
 .fretboard {
     display: grid;

@@ -33,7 +33,6 @@ let gameState = {
 async function preloadSounds(activeStrings) {
     const filesToLoad = new Set();
     
-    // Figure out exactly which audio files we need for the selected strings
     activeStrings.forEach(s => {
         for(let f = 0; f <= 12; f++) {
             const midiNote = ROOT_MIDI[s] + f;
@@ -43,7 +42,6 @@ async function preloadSounds(activeStrings) {
         }
     });
 
-    // Download them all at the same time
     const loadPromises = Array.from(filesToLoad).map(async (fileName) => {
         if (!audioBuffers[fileName]) {
             try {
@@ -60,7 +58,6 @@ async function preloadSounds(activeStrings) {
     await Promise.all(loadPromises);
 }
 
-// Play the cached acoustic recording instantly
 async function playGuitarSound(string, fret) {
     if (audioCtx.state === 'suspended') {
         await audioCtx.resume();
@@ -71,13 +68,12 @@ async function playGuitarSound(string, fret) {
     const noteName = FILE_NOTES[midiNote % 12];
     const fileName = `${noteName}${octave}`;
 
-    if (!audioBuffers[fileName]) return; // Failsafe if it didn't load
+    if (!audioBuffers[fileName]) return;
 
     const source = audioCtx.createBufferSource();
     source.buffer = audioBuffers[fileName];
     
     const gainNode = audioCtx.createGain();
-    // BOOSTED VOLUME: Changed from 1 to 2.5
     gainNode.gain.setValueAtTime(10, audioCtx.currentTime); 
     gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 3.5);
 
@@ -164,7 +160,7 @@ document.querySelectorAll('input[name="game-mode"]').forEach(radio => {
     });
 });
 
-// Changed to async to wait for the preloader
+
 async function startGame() {
     const cbs = document.querySelectorAll('.string-cb:checked');
     if (cbs.length === 0) { document.getElementById('string-error').style.display = 'block'; return; }
@@ -174,16 +170,13 @@ async function startGame() {
     config.mode = document.querySelector('input[name="game-mode"]:checked').value;
     config.totalQuestions = parseInt(document.getElementById('question-count-input').value) || 10;
 
-    // Show loading state on button
     const startBtn = document.querySelector('#setup-screen button');
     const originalBtnText = startBtn.textContent;
     startBtn.textContent = "Loading Acoustic Sounds... ⏳";
     startBtn.disabled = true;
 
-    // PRELOAD SOUNDS HERE
     await preloadSounds(config.strings);
 
-    // Restore button
     startBtn.textContent = originalBtnText;
     startBtn.disabled = false;
 
